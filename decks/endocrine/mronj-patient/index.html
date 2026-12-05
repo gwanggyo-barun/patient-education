@@ -58,12 +58,17 @@
  .v2-vs__list{justify-content:space-evenly}
  .v2-vs__list li{font-size:17px;padding:14px 0 14px 22px}
  .v2-vs__list li::before{top:23px}
- /* 시간축 라벨 — 글자는 그림이 아니라 HTML 로 */
- .q-tl{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
- .q-tl__lab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 8px;border-radius:8px;background:var(--v2-chip-navy);border-top:4px solid var(--v2-navy)}
- .q-tl__lab b{font-size:17px;color:var(--v2-navy)}
- .q-tl__lab span{font-size:14px;color:var(--v2-body)}
- .q-tl__lab--on{background:var(--v2-chip-accent);border-top-color:var(--v2-accent)}
+ /* 발치 시점 비교 — 모든 막대는 90일 이내의 비교값 100을 기준으로 그린다. */
+ .q-risk-chart,.q-extraction-plan{display:flex;flex-direction:column;justify-content:center;gap:16px}
+ .q-risk-chart{margin:0}
+ .q-risk-chart__title,.q-extraction-plan h3{margin:0 0 6px;font-size:21px;color:var(--color-navy)}
+ .q-risk-chart .v2-body,.q-extraction-plan .v2-body{font-size:17px;line-height:1.5}
+ .q-risk-chart__list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+ .q-risk-chart__row{display:grid;grid-template-columns:122px 1fr 46px;align-items:center;gap:12px;min-height:30px;font-size:18px;color:var(--color-ink)}
+ .q-risk-chart__track{height:16px;background:var(--color-border-soft)}
+ .q-risk-chart__bar{display:block;width:var(--bar-width);height:100%;background:var(--color-steel-deep)}
+ .q-risk-chart__row:first-child .q-risk-chart__bar{background:var(--color-navy)}
+ .q-risk-chart__value{text-align:right;font-variant-numeric:tabular-nums;color:var(--color-navy)}
  /* 자주 묻는 질문 */
  .q-faq{display:flex;flex-direction:column}
  .q-faq .v2-head b{font-size:21px}
@@ -256,13 +261,34 @@
   <img class="v2-logo" src="../../../shared/assets/clinic_logo.svg" alt="광교바른내과">
   <div class="v2-chapter">CHAPTER 08 · 발치 시점</div>
   <div class="v2-mark"></div>
-  <h2 class="v2-title">발치 날짜는 마지막 주사일을 보고 정합니다</h2>
-  <p class="v2-sub">프롤리아를 맞는 분은 마지막 주사 뒤 3~4개월 무렵을 의료진과 상의합니다.</p>
-  <div class="v2-panel v2-panel--figwide" style="left:251px;top:206px;width:778px;height:330px">
-    <img class="v2-figwide__img" src="../../../shared/assets/generated/mronj-denosumab-timeline-20260816.png" alt="주사기·발치·척추를 시간 순서로 늘어놓은 그림">
+  <h2 class="v2-title">프롤리아 주사 뒤, 이를 뽑는 시점은 어떻게 정할까요?</h2>
+  <p class="v2-sub">골다공증 치료로 프롤리아(데노수맙)를 맞는 분을 위한 안내입니다.</p>
+  <figure class="v2-panel q-risk-chart" style="left:64px;top:206px;width:708px;height:400px">
+    <figcaption>
+      <h3 class="q-risk-chart__title">마지막 주사부터 이를 뽑기까지, 턱뼈괴사 위험 비교</h3>
+      <div class="v2-body">한국 건강보험 자료로 65세 이상 골다공증 발치 환자를 살핀 관찰 연구</div>
+      <div class="v2-body"><b>90일 이내를 100</b>으로 놓고 비교한 값입니다.</div>
+    </figcaption>
+    <ul class="q-risk-chart__list" role="list">
+      <li class="q-risk-chart__row"><span>90일 이내</span><span class="q-risk-chart__track" aria-hidden="true"><span class="q-risk-chart__bar" style="--bar-width:100%"></span></span><b class="q-risk-chart__value">100</b></li>
+      <li class="q-risk-chart__row"><span>91~150일</span><span class="q-risk-chart__track" aria-hidden="true"><span class="q-risk-chart__bar" style="--bar-width:93%"></span></span><b class="q-risk-chart__value">93</b></li>
+      <li class="q-risk-chart__row"><span>151~210일</span><span class="q-risk-chart__track" aria-hidden="true"><span class="q-risk-chart__bar" style="--bar-width:71%"></span></span><b class="q-risk-chart__value">71</b></li>
+      <li class="q-risk-chart__row"><span>211~270일</span><span class="q-risk-chart__track" aria-hidden="true"><span class="q-risk-chart__bar" style="--bar-width:41%"></span></span><b class="q-risk-chart__value">41</b></li>
+      <li class="q-risk-chart__row"><span>270일 초과</span><span class="q-risk-chart__track" aria-hidden="true"><span class="q-risk-chart__bar" style="--bar-width:28%"></span></span><b class="q-risk-chart__value">28</b></li>
+    </ul>
+    <div class="v2-body"><b>91~150일</b>은 90일 이내와 통계적으로 뚜렷한 차이가 확인되지 않았습니다.</div>
+  </figure>
+  <div class="v2-panel v2-panel--accent q-extraction-plan" style="left:800px;top:206px;width:416px;height:400px">
+    <div class="v2-block">
+      <h3>미뤄도 되는 발치라면</h3>
+      <div class="v2-body">마지막 주사 뒤 <b>5~6개월 무렵에 이를 뽑을 수 있을지</b> 치과와 주사를 처방한 의사에게 미리 상의하세요.</div>
+    </div>
+    <div class="v2-block">
+      <h3>내게 맞는 날짜는 함께 정해요</h3>
+      <div class="v2-body">그래프는 환자 집단끼리 위험을 비교한 값입니다. 실제 발치와 다음 주사 날짜는 치과 치료가 얼마나 급한지, 잇몸 회복에 걸릴 시간, 골절 위험을 함께 살펴 정합니다.</div>
+    </div>
   </div>
-  <div class="q-tl" style="left:251px;top:548px;width:778px"><div class="q-tl__lab"><b>주사 직후</b><span>주사 힘이 가장 셀 때</span></div><div class="q-tl__lab q-tl__lab--on"><b>3~4개월 뒤</b><span>이를 뽑기 가장 무난한 때</span></div><div class="q-tl__lab"><b>너무 미루면</b><span>척추 골절 위험이 오르는 때</span></div></div>
-  <div class="v2-tip"><span class="v2-tip__t">실천 · 마지막 주사 뒤 5개월이 지났다면 두 의료진에게 날짜를 확인하세요. 아프거나 곪았다면 바로 진료받으세요.</span><span class="v2-src">출처 · 마지막 장</span></div>
+  <div class="v2-tip"><span class="v2-tip__t">실천 · 통증, 붓기, 고름이 있으면 주사 날짜와 관계없이 바로 치과 진료를 받으세요.</span><span class="v2-src">출처 · Kong 등, JAMA Intern Med 2026 · DOI 10.1001/jamainternmed.2026.6220</span></div>
   <div class="v2-foot v2-foot--l">광교바른내과 · 환자 안내자료 · ⚠️ 교육·참고용 — 치료 결정은 담당 의료진과 상의해 정합니다</div>
   <div class="v2-foot v2-foot--r">09 / 15</div>
 </section><section class="slide slide--v2">
@@ -271,9 +297,19 @@
   <div class="v2-chapter">CHAPTER 09 · 계획표</div>
   <div class="v2-mark"></div>
   <h2 class="v2-title">프롤리아 주사와 치과 치료 일정을 맞춰요</h2>
-  <p class="v2-sub">마지막 주사일, 발치 예정일, 다음 주사일을 함께 확인합니다.</p>
-  <table class="v2-table q-table q-table--plan" style="left:64px;top:206px;width:1152px"><colgroup><col style="width:330px"><col style="width:822px"></colgroup><thead><tr><th>이럴 때</th><th>이렇게 합니다</th></tr></thead><tbody><tr><th>계획해서 이를 뽑을 때</th><td>마지막 주사 뒤 <b>3~4개월</b>에 — 잘 아물고, 아직 반동이 올 시기는 아닙니다</td></tr><tr><th>마지막 주사가 5개월 넘게 지났을 때</th><td>더 기다리지 말고, 치과와 내과가 <b>발치 날짜와 다음 주사 날짜</b>를 함께 빨리 정합니다</td></tr><tr><th>많이 아프거나 곪았을 때</th><td>시점을 따지지 말고 <b>바로</b> 치료합니다 — 감염을 두는 쪽이 더 나쁩니다</td></tr><tr><th>이를 뽑은 뒤 다음 주사</th><td><b>잇몸이 아물면</b>(보통 6~8주) 맞습니다 — 뼈가 다 찰 때까지 기다리지 않습니다</td></tr><tr><th>넘기지 말 선</th><td>6개월 정시가 목표 · <b>7개월</b>은 넘기지 않기 · 권고안의 마지막 한계선은 총 <b>9개월</b></td></tr></tbody></table>
-  <div class="v2-tip"><span class="v2-tip__t">실천 · 다음 주사를 미루라는 안내를 받았다면 처방 의사에게 날짜를 꼭 확인하세요.</span><span class="v2-src">출처 · 마지막 장</span></div>
+  <p class="v2-sub">약 이름, 마지막 주사 날짜, 다음 주사 예정일을 미리 확인해 치과와 처방 의사에게 알려 주세요.</p>
+  <table class="v2-table q-table q-table--plan" style="left:64px;top:206px;width:1152px">
+    <colgroup><col style="width:330px"><col style="width:822px"></colgroup>
+    <thead><tr><th scope="col">이럴 때</th><th scope="col">이렇게 합니다</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">미뤄도 되는 발치를 계획할 때</th><td>마지막 주사 뒤 <b>5~6개월 무렵</b>을 치과와 처방 의사가 검토합니다. 발치와 다음 주사 날짜를 함께 정합니다.</td></tr>
+      <tr><th scope="row">통증, 붓기, 고름이 있을 때</th><td>계획한 날짜를 기다리지 말고 <b>바로 치과 진료</b>를 받으세요.</td></tr>
+      <tr><th scope="row">다음 주사와 잇몸 회복</th><td>마지막 주사 뒤 <b>6개월</b>이 목표입니다. 발치 뒤 치과에서 잇몸이 아문 것을 확인하고,<br>주사 예정일이 됐거나 지났다면 의료진 계획에 따라 <b>되도록 바로</b> 맞습니다.</td></tr>
+      <tr><th scope="row">다음 주사가 늦어질 것 같을 때</th><td>잇몸 회복이 늦거나 일정이 겹치면 <b>주사 예정일 전에</b> 처방 의사에게 연락하세요. 처방 의사가 치료 계획을 정합니다.</td></tr>
+      <tr><th scope="row">마지막 주사 뒤 7개월을 넘길 우려</th><td><b>처방 의사</b>가 골절 위험을 살피고 필요하면 다른 골절 예방 치료를 검토합니다.<br>의료진이 예외적으로 주사를 미룰 때도 <b>마지막 주사 뒤 최대 9개월</b>이 한계입니다.</td></tr>
+    </tbody>
+  </table>
+  <div class="v2-tip"><span class="v2-tip__t">실천 · 주사를 스스로 미루거나 끊으면 척추 골절 위험이 커질 수 있습니다.</span><span class="v2-src">출처 · Kong 등 2026 · 국내 다학제 권고 2025 그림 2·표 4(9개월) · 프롤리아 미국 허가사항 §5.6(7개월)</span></div>
   <div class="v2-foot v2-foot--l">광교바른내과 · 환자 안내자료 · ⚠️ 교육·참고용 — 치료 결정은 담당 의료진과 상의해 정합니다</div>
   <div class="v2-foot v2-foot--r">10 / 15</div>
 </section><section class="slide slide--v2">
